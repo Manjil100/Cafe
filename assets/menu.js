@@ -122,6 +122,8 @@
       const { categories, items, live } = await loadMenu();
       const sampleNote = document.getElementById('sampleNote');
       if (sampleNote) sampleNote.hidden = live;
+      const lede = document.getElementById('menuLede');
+      if (lede) lede.hidden = !live;
       state.items = items;
       state.categories = categories.filter((c) => items.some((i) => i.category_id === c.id));
       if (!state.categories.length) {

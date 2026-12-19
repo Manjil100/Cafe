@@ -73,7 +73,7 @@ HEAD = """<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{description}">
-<meta name="theme-color" content="#E2B33C">
+<meta name="theme-color" content="#E4B232">
 {canonical}<meta property="og:type" content="website">
 <meta property="og:site_name" content="Hey Jude Cafe">
 <meta property="og:title" content="{title}">
@@ -82,7 +82,7 @@ HEAD = """<!doctype html>
 <link rel="icon" href="{favicon}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&amp;family=Figtree:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,500..900,0..100;1,9..144,500..900,0..100&amp;family=Figtree:ital,wght@0,400..700;1,400&amp;family=Caveat:wght@600&amp;display=swap">
 <link rel="stylesheet" href="/assets/site.css">
 <script src="/assets/transitions.js"></script>
 <script src="/assets/site.js" defer></script>
@@ -100,7 +100,7 @@ def header(active):
         f'      <a href="{href}"{current(active, key)}>{label}</a>' for key, href, label in NAV_LINKS)
     return f"""<header class="site-header" id="siteHeader">
   <div class="wrap">
-    <a class="brand" href="/"{current(active, "home")}>Hey Jude</a>
+    <a class="brand" href="/"{current(active, "home")}><span class="brand-disc" aria-hidden="true"></span>Hey Jude</a>
     <a class="now" href="/visit" data-status><span class="record" aria-hidden="true"></span><span class="now-text" data-status-text>Open every day, 7am to 3pm</span></a>
     <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="siteNav">
       <span class="burger" aria-hidden="true"><span></span></span><span class="menu-label">Menu</span>
@@ -127,6 +127,7 @@ def footer(active):
 
     return f"""<footer class="site-footer dark">
   <div class="wrap">
+    <p class="footer-mark" aria-hidden="true">Hey Jude</p>
     <div class="footer-grid">
       <div>
         <p class="footer-brand">Hey Jude</p>

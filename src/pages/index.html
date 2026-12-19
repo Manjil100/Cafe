@@ -1,38 +1,57 @@
-<section class="photo-hero" aria-labelledby="heroTitle">
-  <img src="/images/reserved.webp" srcset="/images/reserved-sm.webp 600w, /images/reserved.webp 1200w" sizes="100vw" width="1200" height="1141"
-       alt="Inside Hey Jude: a long wooden table set for a group, mustard walls and hanging plants" fetchpriority="high">
-  <div class="turntable" aria-hidden="true">
-    <div class="vinyl">
-      <div class="vinyl-label"><span class="vinyl-name">Hey Jude</span><span class="vinyl-side">Side A</span><span class="vinyl-place">Brookfield, Tauranga</span></div>
-    </div>
-    <div class="vinyl-shine"></div>
-    <svg class="tonearm" viewBox="0 0 120 300" width="120" height="300">
-      <circle cx="80" cy="34" r="26" fill="#C9C2B4"/><circle cx="80" cy="34" r="12" fill="#2A1C14"/>
-      <path d="M80 34 L80 210 Q80 240 58 262" fill="none" stroke="#E9E4DA" stroke-width="7" stroke-linecap="round"/>
-      <rect x="38" y="252" width="34" height="22" rx="4" transform="rotate(38 55 263)" fill="#2A1C14"/>
-    </svg>
-  </div>
-  <div class="wrap">
-    <h1 id="heroTitle">Hey Jude</h1>
-    <div class="hero-foot">
-      <p>Breakfast, brunch and lunch, Sacred Grounds coffee, and the music greats on every wall. 2&nbsp;Jude Place, Brookfield.</p>
+<section class="hero grain-mustard" aria-labelledby="heroTitle">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <a class="pill" href="/visit" data-status><span class="record" aria-hidden="true"></span><span data-status-text>Open every day, 7am to 3pm</span></a>
+      <h1 id="heroTitle" class="wordmark"><span>Hey</span> <span>Jude</span></h1>
+      <p class="hero-lede">Breakfast, brunch and lunch, Sacred Grounds coffee, and the music greats on every wall. 2&nbsp;Jude Place, Brookfield.</p>
       <div class="actions">
         <a class="btn btn-solid" href="/menu">See the menu</a>
         <a class="btn btn-line" href="/book">Book a table</a>
       </div>
+      <a class="more hero-order" href="{{ORDER_URL}}">Order online for pickup</a>
+    </div>
+
+    <div class="hero-art">
+      <figure class="arch">
+        <img src="/images/reserved.webp" srcset="/images/reserved-sm.webp 600w, /images/reserved.webp 1200w" sizes="(max-width: 860px) 78vw, 40vw" width="1200" height="1141"
+             alt="Inside Hey Jude: a long wooden table set for a group, mustard walls and framed pictures" fetchpriority="high">
+      </figure>
+      <figure class="polaroid hero-polaroid">
+        <img src="/images/cinnamon-roll-sm.webp" width="600" height="637" alt="A plate piled with iced cinnamon rolls" decoding="async">
+        <figcaption>Our cinnamon rolls</figcaption>
+      </figure>
+      <div class="turntable" aria-hidden="true">
+        <div class="vinyl">
+          <div class="vinyl-label"><span class="vinyl-name">Hey Jude</span><span class="vinyl-side">Side A</span><span class="vinyl-place">Brookfield, Tauranga</span></div>
+        </div>
+        <div class="vinyl-shine"></div>
+        <svg class="tonearm" viewBox="0 0 120 300" width="120" height="300">
+          <circle cx="80" cy="34" r="26" fill="#C9C2B4"/><circle cx="80" cy="34" r="12" fill="#1D130D"/>
+          <path d="M80 34 L80 210 Q80 240 58 262" fill="none" stroke="#EDE6D8" stroke-width="7" stroke-linecap="round"/>
+          <rect x="38" y="252" width="34" height="22" rx="4" transform="rotate(38 55 263)" fill="#1D130D"/>
+        </svg>
+      </div>
+      <svg class="badge spin-slow" viewBox="0 0 200 200" aria-hidden="true">
+        <defs><path id="badgeRing" d="M100,100 m-70,0 a70,70 0 1,1 140,0 a70,70 0 1,1 -140,0"/></defs>
+        <circle cx="100" cy="100" r="98" class="badge-bg"/>
+        <text class="badge-text"><textPath href="#badgeRing" textLength="436">Open every day · 7am to 3pm · Dogs welcome ·</textPath></text>
+        <g class="badge-cup" transform="translate(72 72)">
+          <path d="M6 14h38v18a16 16 0 0 1-16 16h-6A16 16 0 0 1 6 32z"/>
+          <path d="M44 19h5a8 8 0 0 1 0 16h-5" fill="none" stroke-width="5"/>
+        </g>
+      </svg>
     </div>
   </div>
 </section>
 
-<div class="status-bar">
-  <div class="wrap">
-    <a class="now" href="/visit" data-status><span class="record" aria-hidden="true"></span><span data-status-text>Open every day, 7am to 3pm</span></a>
-    <span>2 Jude Place, Brookfield, Tauranga</span>
-    <a class="more" style="margin-top:0;border-color:var(--espresso)" href="{{ORDER_URL}}">Order online for pickup</a>
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span>Flat whites</span><span>Cinnamon rolls</span><span>Sacred Grounds coffee</span><span>The Beatles on the wall</span><span>Dogs welcome</span><span>7 till 3, every day</span>
+    <span>Flat whites</span><span>Cinnamon rolls</span><span>Sacred Grounds coffee</span><span>The Beatles on the wall</span><span>Dogs welcome</span><span>7 till 3, every day</span>
   </div>
 </div>
 
-<section class="section dark" aria-labelledby="kitchenTitle">
+<section class="section dark grooves" aria-labelledby="kitchenTitle">
   <div class="wrap">
     <div class="section-head reveal">
       <div>
@@ -42,16 +61,24 @@
       <a class="more" href="/menu">See the full menu</a>
     </div>
     <div class="dishes" id="featured" aria-live="polite"></div>
+    <p class="sample-note" id="featuredNote" hidden></p>
   </div>
 </section>
 
 {{REVIEWS}}
 
-<section class="section plain" aria-labelledby="wallsTitle">
+<section class="section mustard halftone" aria-labelledby="wallsTitle">
   <div class="wrap split split--flip">
-    <div class="split-media reveal">
-      <img src="/images/menu/gramophone-sm.webp" 
-           width="472" height="857" alt="An old brass gramophone on a wooden cabinet, in black and white" loading="lazy" decoding="async">
+    <div class="split-media hang reveal">
+      <figure class="frame-pic f1">
+        <img src="/images/menu/gramophone-sm.webp" width="472" height="857" alt="An old brass gramophone on a wooden cabinet, in black and white" loading="lazy" decoding="async">
+      </figure>
+      <figure class="frame-pic f2">
+        <img src="/images/menu/bookshelf-sm.webp" width="600" height="624" alt="A wooden bookshelf full of books against a mustard wall" loading="lazy" decoding="async">
+      </figure>
+      <figure class="frame-pic f3">
+        <img src="/images/menu/wall-flowers-sm.webp" width="600" height="527" alt="A large arrangement of dried flowers on a mustard-yellow wall" loading="lazy" decoding="async">
+      </figure>
     </div>
     <div class="split-text reveal">
       <h2 id="wallsTitle">Look up while you wait</h2>
@@ -61,11 +88,22 @@
   </div>
 </section>
 
-<section class="section plain" aria-labelledby="coffeeTitle">
+<section class="section paper" aria-labelledby="coffeeTitle">
   <div class="wrap split">
-    <div class="split-media wide reveal">
-      <img src="/images/menu/long-black-sm.webp" srcset="/images/menu/long-black-sm.webp 600w, /images/menu/long-black.webp 1200w" sizes="(max-width: 860px) 100vw, 45vw"
-           width="980" height="1226" alt="Espresso pouring from the machine into a black cup" loading="lazy" decoding="async">
+    <div class="split-media coffee-media reveal">
+      <figure class="polaroid tilt-l">
+        <img src="/images/menu/long-black-sm.webp" srcset="/images/menu/long-black-sm.webp 600w, /images/menu/long-black.webp 1200w" sizes="(max-width: 860px) 80vw, 36vw"
+             width="600" height="751" alt="Espresso pouring from the machine into a black cup" loading="lazy" decoding="async">
+        <figcaption>Pulled to order</figcaption>
+      </figure>
+      <svg class="stamp spin-slow" viewBox="0 0 200 200" aria-hidden="true">
+        <defs><path id="stampRing" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0"/></defs>
+        <circle cx="100" cy="100" r="97" class="stamp-bg"/>
+        <circle cx="100" cy="100" r="52" class="stamp-inner"/>
+        <text class="stamp-text"><textPath href="#stampRing" textLength="448">Sacred Grounds · roasted in Taupō · Sacred Grounds ·</textPath></text>
+        <text x="100" y="97" text-anchor="middle" class="stamp-mid">Flat</text>
+        <text x="100" y="122" text-anchor="middle" class="stamp-mid">white</text>
+      </svg>
     </div>
     <div class="split-text reveal">
       <h2 id="coffeeTitle">Coffee, done properly</h2>
@@ -77,17 +115,26 @@
 
 {{LISTEN}}
 
-<section class="section mustard" aria-labelledby="visitTitle">
+<section class="section paper visit-band" aria-labelledby="visitTitle">
   <div class="wrap">
-    <h2 id="visitTitle" class="reveal">Seven days, 7 till 3</h2>
-    <dl class="info reveal">
-      <div><dt>Hours</dt><dd class="big">7am to 3pm</dd><dd>Every day</dd></div>
-      <div><dt>Address</dt><dd class="big">2 Jude Place</dd><dd>Brookfield, Tauranga</dd></div>
-      <div><dt>Good to know</dt><dd class="big">Dogs welcome</dd><dd>Book a table online</dd></div>
-    </dl>
-    <div class="actions">
-      <a class="btn btn-solid" href="/visit">Plan your visit</a>
-      <a class="btn btn-line" href="/book">Book a table</a>
+    <div class="ticket reveal">
+      <div class="ticket-main">
+        <h2 id="visitTitle">Seven days, 7 till 3</h2>
+        <dl class="info">
+          <div><dt>Hours</dt><dd class="big">7am to 3pm</dd><dd>Every day</dd></div>
+          <div><dt>Address</dt><dd class="big">2 Jude Place</dd><dd>Brookfield, Tauranga</dd></div>
+          <div><dt>Good to know</dt><dd class="big">Dogs welcome</dd><dd>Book a table online</dd></div>
+        </dl>
+        <div class="actions">
+          <a class="btn btn-solid" href="/visit">Plan your visit</a>
+          <a class="btn btn-line" href="/book">Book a table</a>
+        </div>
+      </div>
+      <div class="ticket-stub" aria-hidden="true">
+        <span class="record stub-record"></span>
+        <span class="stub-title">Hey Jude</span>
+        <span class="stub-side">Side A · Brookfield</span>
+      </div>
     </div>
   </div>
 </section>

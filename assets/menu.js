@@ -1,7 +1,7 @@
 // Menu page: live menu from the shared database, one tab per category.
 // /menu#breakfast opens the Breakfast tab directly.
 (function () {
-  const { api, escapeHtml, price, slug } = window.HJ;
+  const { api, escapeHtml, price, slug, loadMenu } = window.HJ;
   const tabsEl = document.getElementById('menuTabs');
   const board = document.getElementById('menuBoard');
   const wrap = document.getElementById('boardWrap');
@@ -119,10 +119,9 @@
   async function load() {
     board.innerHTML = `<p class="sr-only">Loading today’s menu…</p>${skeleton()}`;
     try {
-      const [categories, items] = await Promise.all([
-        api('/rest/v1/categories?select=id,name,sort_order&order=sort_order.asc'),
-        api('/rest/v1/menu_items?select=id,category_id,name,description,price,prep_time_minutes,image_url&is_available=eq.true&order=name.asc'),
-      ]);
+      const { categories, items, live } = await loadMenu();
+      const sampleNote = document.getElementById('sampleNote');
+      if (sampleNote) sampleNote.hidden = live;
       state.items = items;
       state.categories = categories.filter((c) => items.some((i) => i.category_id === c.id));
       if (!state.categories.length) {

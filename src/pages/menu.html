@@ -7,15 +7,17 @@
   </div>
 </section>
 
-<section class="section" aria-label="Today’s menu">
+<section class="section paper" aria-label="Today’s menu">
   <div class="wrap">
     <div class="section-head" style="margin-bottom: 2.25rem;">
       <div>
         <p class="lede" style="margin-top: 0;">Everything listed here is available today, straight from the kitchen.</p>
         <p class="wait" id="kitchenWait" aria-live="polite"></p>
+        <p class="sample-note" id="sampleNote" hidden>Sample menu while the live menu is offline. Prices are placeholders.</p>
       </div>
       <a class="btn btn-solid" href="{{ORDER_URL}}">Order online for pickup</a>
     </div>
+    <div class="menu-card">
     <div class="menu-search">
       <label for="menuSearch">Search the menu</label>
       <input id="menuSearch" type="search" placeholder="Try ‘eggs’ or ‘mocha’" autocomplete="off" aria-describedby="searchStatus">
@@ -36,5 +38,6 @@
       </figure>
     </div>
     <p class="menu-note">Ask at the counter about allergies and dietary needs.</p>
+    </div>
   </div>
 </section>

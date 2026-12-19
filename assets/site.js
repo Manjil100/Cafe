@@ -77,7 +77,52 @@
     toastTimer = setTimeout(() => toastEl.classList.remove('show'), 5000);
   }
 
-  window.HJ = { api, escapeHtml, price, slug, hours, toMinutes, formatTime, cafeNow, hoursFor, dayNameOf, openStatus, renderStatus, toast };
+  // Sample menu shown when the live menu database can't be reached (for example while
+  // it's paused). Same dishes as the ordering system's sample menu; prices are placeholders.
+  const SAMPLE = (() => {
+    const names = ['Coffee', 'Other drinks', 'Breakfast', 'Lunch', 'Cabinet'];
+    const categories = names.map((name, i) => ({ id: i + 1, name, sort_order: i + 1 }));
+    const rows = [
+      ['Coffee', 'Flat White', 'Double shot with silky steamed milk', 5.5, 3, '/images/menu/flat-white.webp'],
+      ['Coffee', 'Cappuccino', 'Espresso, steamed milk, thick foam and chocolate dusting', 5.5, 3],
+      ['Coffee', 'Long Black', 'Double shot over hot water', 5, 2, '/images/menu/long-black.webp'],
+      ['Coffee', 'Mocha', 'Espresso, chocolate and steamed milk', 6, 4],
+      ['Other drinks', 'Hot Chocolate', 'Rich chocolate with steamed milk', 5.5, 3],
+      ['Other drinks', 'English Breakfast Tea', 'A pot of loose-leaf tea', 5, 2],
+      ['Other drinks', 'Iced Coffee', 'Espresso, milk, ice cream and cream', 7.5, 4],
+      ['Other drinks', 'Fresh Orange Juice', 'Squeezed to order', 6.5, 3],
+      ['Breakfast', 'Eggs Benedict', 'Poached eggs, bacon and hollandaise on toasted sourdough', 22, 15, '/images/menu/eggs-benedict.webp'],
+      ['Breakfast', 'Smashed Avocado', 'Avocado, feta and a poached egg on sourdough', 18.5, 12, '/images/menu/smashed-avocado.webp'],
+      ['Breakfast', 'Big Breakfast', 'Eggs, bacon, sausage, hash brown, mushrooms and toast', 25, 18, '/images/menu/big-breakfast.webp'],
+      ['Breakfast', 'Bircher Muesli', 'Oats soaked overnight with apple, yoghurt and berries', 14, 5],
+      ['Lunch', 'Chicken Burger', 'Crumbed chicken, slaw and aioli with fries', 21, 15],
+      ['Lunch', 'Steak Sandwich', 'Sirloin, caramelised onion and rocket on ciabatta', 24, 16],
+      ['Lunch', 'Seafood Chowder', 'Creamy chowder with toasted bread', 19.5, 10],
+      ['Cabinet', 'Cinnamon Roll', 'Baked this morning', 6, 2, '/images/cinnamon-roll.webp'],
+      ['Cabinet', 'Blueberry Muffin', 'Served warm with butter', 5.5, 2, '/images/menu/blueberry-muffin.webp'],
+      ['Cabinet', 'Carrot Cake', 'With cream cheese icing', 7.5, 2],
+    ];
+    const items = rows.map(([cat, name, description, p, prep, image], i) => ({
+      id: 1000 + i, category_id: names.indexOf(cat) + 1, name, description, price: p, prep_time_minutes: prep, image_url: image || null,
+    }));
+    return { categories, items };
+  })();
+
+  // Live menu first; the sample menu if the database can't be reached.
+  async function loadMenu() {
+    try {
+      const [categories, items] = await Promise.all([
+        api('/rest/v1/categories?select=id,name,sort_order&order=sort_order.asc'),
+        api('/rest/v1/menu_items?select=id,category_id,name,description,price,prep_time_minutes,image_url&is_available=eq.true&order=name.asc'),
+      ]);
+      return { categories, items, live: true };
+    } catch (err) {
+      console.warn('Live menu unavailable, showing the sample menu', err);
+      return { categories: SAMPLE.categories, items: SAMPLE.items, live: false };
+    }
+  }
+
+  window.HJ = { api, escapeHtml, price, slug, hours, toMinutes, formatTime, cafeNow, hoursFor, dayNameOf, openStatus, renderStatus, toast, loadMenu };
 
   // ----- Header: mobile menu and scrolled border
   const header = document.getElementById('siteHeader');
